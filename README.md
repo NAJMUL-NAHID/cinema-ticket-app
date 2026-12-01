@@ -1,4 +1,4 @@
-# CineBook — Cinema Hall Ticket Selling System
+# CineBook — Online Cinema Booking App
 
 A modular web application built for **CSE 3206 (Software Engineering Sessional)** following the **Incremental Process Model**.
 
