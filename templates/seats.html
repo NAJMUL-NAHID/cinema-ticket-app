@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Book Seat: {{ show.title }}</h3>
+<p class="text-muted">{{ show.show_time }} | {{ show.hall_name }} | Base Price: {{ show.base_price }} BDT</p>
+
+<form method="POST" class="card p-4 shadow-sm col-md-6">
+    <div class="mb-3">
+        <label class="form-label"><strong>Select Seat</strong></label>
+        <div class="d-flex flex-wrap gap-2">
+            {% for seat in all_seats %}
+                {% if seat in booked_seats %}
+                    <button type="button" class="btn btn-secondary btn-sm" disabled>{{ seat }} (Booked)</button>
+                {% else %}
+                    <input type="radio" class="btn-check" name="seat_no" id="seat_{{ seat }}" value="{{ seat }}" required>
+                    <label class="btn btn-outline-success btn-sm" for="seat_{{ seat }}">{{ seat }}</label>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label"><strong>Ticket Type (Factory Pattern)</strong></label>
+        <select name="ticket_type" class="form-select">
+            <option value="REGULAR">Regular (+0 BDT)</option>
+            <option value="VIP">VIP Recliner (+200 BDT)</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label"><strong>Add-ons (Decorator Pattern)</strong></label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="addons" value="popcorn" id="popcorn">
+            <label class="form-check-label" for="popcorn">Popcorn (+150 BDT)</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="addons" value="3d_glass" id="glass">
+            <label class="form-check-label" for="glass">3D Glass (+100 BDT)</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label"><strong>Pricing Tier (Strategy Pattern)</strong></label>
+        <select name="pricing_strategy" class="form-select">
+            <option value="STANDARD">Standard</option>
+            <option value="STUDENT">Student (20% Off)</option>
+            <option value="WEEKEND">Weekend (+10%)</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Confirm & Pay</button>
+</form>
+{% endblock %}
