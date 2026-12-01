@@ -13,3 +13,21 @@ pytest --cov=.
 git add .
 git commit -m "feat: add Strategy, Decorator, Factory patterns and seat booking"
 git push -u origin feature/design-patterns-booking
+
+git checkout main
+git pull origin main
+
+git checkout -b feature/payment-history-testing
+
+for running tests, use the following command:
+pytest --cov=. --ignore=tests/test_selenium.py
+
+
+alada terminal e ak tai app.py run kore rekhe 
+pytest tests/test_selenium.py
+
+
+
+git add .
+git commit -m "feat: add payment mocking, booking history, cancel, selenium test, and README"
+git push -u origin feature/payment-history-testing

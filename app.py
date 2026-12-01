@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_db, init_db
 from patterns import TicketFactory, PopcornAddon, Glasses3DAddon, get_pricing_strategy
+from services import PaymentGateway, NotificationService, BookingService
 
 app = Flask(__name__)
 app.secret_key = "cinema-secret-key"
@@ -128,6 +129,36 @@ def book_seat(showtime_id):
 
     conn.close()
     return render_template("seats.html", show=show, all_seats=ALL_SEATS, booked_seats=booked_seats)
+
+@app.route("/history")
+def history():
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+    conn = get_db(app.config["DB_PATH"])
+    bookings = conn.execute("""
+        SELECT b.id, m.title, s.show_time, b.seat_no, b.ticket_type, b.addons, b.total_price, b.status
+        FROM bookings b
+        JOIN showtimes s ON b.showtime_id = s.id
+        JOIN movies m ON s.movie_id = m.id
+        WHERE b.user_id = ?
+        ORDER BY b.id DESC
+    """, (session["user_id"],)).fetchall()
+    conn.close()
+    return render_template("history.html", bookings=bookings)
+
+@app.route("/cancel/<int:booking_id>", methods=["POST"])
+def cancel_booking(booking_id):
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+    conn = get_db(app.config["DB_PATH"])
+    conn.execute(
+        "UPDATE bookings SET status = 'CANCELLED' WHERE id = ? AND user_id = ?",
+        (booking_id, session["user_id"])
+    )
+    conn.commit()
+    conn.close()
+    flash("Booking cancelled.", "info")
+    return redirect(url_for("history"))
 
 if __name__ == "__main__":
     init_db(app.config["DB_PATH"])
