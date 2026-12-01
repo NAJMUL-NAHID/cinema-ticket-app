@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Now Showing</h3>
+<div class="row">
+    {% for s in shows %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ s.title }}</h5>
+                <p class="card-text mb-1"><strong>Genre:</strong> {{ s.genre }}</p>
+                <p class="card-text mb-1"><strong>Showtime:</strong> {{ s.show_time }}</p>
+                <p class="card-text mb-1"><strong>Hall:</strong> {{ s.hall_name }}</p>
+                <p class="card-text"><strong>Base Price:</strong> {{ s.base_price }} BDT</p>
+                <button class="btn btn-primary btn-sm" disabled>Book Seat (Increment 2)</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if session.get('role') == 'admin' %}
+<hr>
+<h4>Admin: Add Movie & Showtime</h4>
+<form method="POST" action="/admin/add-movie" class="row g-2 mt-2">
+    <div class="col-md-3"><input name="title" class="form-control" placeholder="Movie Title" required></div>
+    <div class="col-md-2"><input name="genre" class="form-control" placeholder="Genre" required></div>
+    <div class="col-md-2"><input name="base_price" type="number" class="form-control" placeholder="Price" required></div>
+    <div class="col-md-3"><input name="show_time" class="form-control" placeholder="2026-12-10 19:00" required></div>
+    <div class="col-md-2"><input name="hall_name" class="form-control" placeholder="Hall C" required></div>
+    <div class="col-12"><button class="btn btn-success btn-sm">Add Movie</button></div>
+</form>
+{% endif %}
+{% endblock %}

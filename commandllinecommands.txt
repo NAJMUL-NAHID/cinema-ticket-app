@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "feat: initial setup with CI, auth, and movie listing (Increment 1)"
+git branch -M main
+git remote add origin https://github.com/NAJMUL-NAHID/cinema-ticket-app.git
+git push -u origin main
