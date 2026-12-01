@@ -11,7 +11,7 @@
                 <p class="card-text mb-1"><strong>Showtime:</strong> {{ s.show_time }}</p>
                 <p class="card-text mb-1"><strong>Hall:</strong> {{ s.hall_name }}</p>
                 <p class="card-text"><strong>Base Price:</strong> {{ s.base_price }} BDT</p>
-                <button class="btn btn-primary btn-sm" disabled>Book Seat (Increment 2)</button>
+                <a href="/book/{{ s.showtime_id }}" class="btn btn-primary btn-sm">Book Seat</a>
             </div>
         </div>
     </div>
