@@ -13,3 +13,5 @@ A modular web application built for **CSE 3206 (Software Engineering Sessional)*
 ```bash
 pip install -r requirements.txt
 python app.py
+
+<!-- Testing hardcoded discount -->
