@@ -3,6 +3,7 @@
 A modular web application built for **CSE 3206 (Software Engineering Sessional)** following the **Incremental Process Model**.
 
 ## Features (5 Modules)
+
 1. **User Authentication:** Registration, login, and role-based access (Customer & Admin).
 2. **Movie & Showtime Management:** View movies/showtimes; Admin can add new movies.
 3. **Seat Selection & Booking:** Interactive seat availability map with double-booking prevention.
@@ -10,6 +11,8 @@ A modular web application built for **CSE 3206 (Software Engineering Sessional)*
 5. **Ticket History & Cancellation:** View past bookings and cancel confirmed tickets.
 
 ## How to Run
+
 ```bash
 pip install -r requirements.txt
 python app.py
+```
